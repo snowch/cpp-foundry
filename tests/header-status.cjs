@@ -24,7 +24,15 @@ const options={executablePath:process.env.CHROMIUM_PATH||(fs.existsSync('/usr/bi
   const snap=async(name,p=page)=>p.screenshot({path:path.join(output,name+'.png')});
   await runner(page,'neutral',/not initialised/);
   await offline(page,'neutral',/Not downloaded/);
-  await page.locator('#code-runner-open').focus();await page.keyboard.press('Enter');await page.locator('#code-runner-dialog').waitFor();await page.locator('[data-start]').click();
+  await page.locator('#code-runner-open').focus();await page.keyboard.press('Enter');await page.locator('#code-runner-dialog').waitFor();
+  const panel=page.locator('#code-runner-dialog');
+  assert.equal(await panel.evaluate(e=>e.matches(':modal')),false);
+  assert.equal(await page.locator('#code-runner-open').getAttribute('aria-expanded'),'true');
+  assert.equal(await panel.locator('[data-memory]').textContent(),'0.0 MiB');
+  assert.equal(await panel.locator('[data-timing]').textContent(),'No completed run');
+  await page.keyboard.press('Escape');assert.equal(await panel.isVisible(),false);
+  assert.equal(await page.locator('#code-runner-open').evaluate(e=>e===document.activeElement),true);
+  await page.locator('#code-runner-open').click();await panel.locator('[data-start]').click();
   await runner(page,'busy',/busy/);await snap('starting');
   await runner(page,'ready',/ready/);await page.locator('#code-runner-dialog [data-close]').click();assert.equal(await page.locator('#code-runner-open').evaluate(e=>e===document.activeElement),true);await snap('ready');
   const edit=async text=>page.locator('.source').fill(text);
