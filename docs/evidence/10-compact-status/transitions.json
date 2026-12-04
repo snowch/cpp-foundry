@@ -1,0 +1,704 @@
+[
+  {
+    "control": "#code-runner-open",
+    "state": "neutral",
+    "geometry": {
+      "w": 139,
+      "h": 48,
+      "badge": [
+        15,
+        15
+      ],
+      "x": 5,
+      "y": 3,
+      "text": "Code runner",
+      "scroll": 390,
+      "viewport": 390,
+      "animation": "none"
+    }
+  },
+  {
+    "control": "#app-status-open",
+    "state": "neutral",
+    "geometry": {
+      "w": 102.65625,
+      "h": 48,
+      "badge": [
+        15,
+        15
+      ],
+      "x": 5,
+      "y": 3,
+      "text": "Offline",
+      "scroll": 390,
+      "viewport": 390,
+      "animation": "none"
+    }
+  },
+  {
+    "control": "#code-runner-open",
+    "state": "busy",
+    "geometry": {
+      "w": 139,
+      "h": 48,
+      "badge": [
+        15,
+        15
+      ],
+      "x": 5,
+      "y": 3,
+      "text": "Code runner",
+      "scroll": 390,
+      "viewport": 390,
+      "animation": "none"
+    }
+  },
+  {
+    "control": "#code-runner-open",
+    "state": "ready",
+    "geometry": {
+      "w": 139,
+      "h": 48,
+      "badge": [
+        15,
+        15
+      ],
+      "x": 5,
+      "y": 3,
+      "text": "Code runner",
+      "scroll": 390,
+      "viewport": 390,
+      "animation": "none"
+    }
+  },
+  {
+    "control": "#code-runner-open",
+    "state": "ready",
+    "geometry": {
+      "w": 139,
+      "h": 48,
+      "badge": [
+        15,
+        15
+      ],
+      "x": 5,
+      "y": 3,
+      "text": "Code runner",
+      "scroll": 390,
+      "viewport": 390,
+      "animation": "none"
+    }
+  },
+  {
+    "control": "#code-runner-open",
+    "state": "ready",
+    "geometry": {
+      "w": 139,
+      "h": 48,
+      "badge": [
+        15,
+        15
+      ],
+      "x": 5,
+      "y": 3,
+      "text": "Code runner",
+      "scroll": 390,
+      "viewport": 390,
+      "animation": "none"
+    }
+  },
+  {
+    "control": "#code-runner-open",
+    "state": "ready",
+    "geometry": {
+      "w": 139,
+      "h": 48,
+      "badge": [
+        15,
+        15
+      ],
+      "x": 5,
+      "y": 3,
+      "text": "Code runner",
+      "scroll": 390,
+      "viewport": 390,
+      "animation": "none"
+    }
+  },
+  {
+    "control": "#code-runner-open",
+    "state": "busy",
+    "geometry": {
+      "w": 139,
+      "h": 48,
+      "badge": [
+        15,
+        15
+      ],
+      "x": 5,
+      "y": 3,
+      "text": "Code runner",
+      "scroll": 390,
+      "viewport": 390,
+      "animation": "none"
+    }
+  },
+  {
+    "control": "#code-runner-open",
+    "state": "neutral",
+    "geometry": {
+      "w": 139,
+      "h": 48,
+      "badge": [
+        15,
+        15
+      ],
+      "x": 5,
+      "y": 3,
+      "text": "Code runner",
+      "scroll": 390,
+      "viewport": 390,
+      "animation": "none"
+    }
+  },
+  {
+    "control": "#code-runner-open",
+    "state": "ready",
+    "geometry": {
+      "w": 139,
+      "h": 48,
+      "badge": [
+        15,
+        15
+      ],
+      "x": 5,
+      "y": 3,
+      "text": "Code runner",
+      "scroll": 390,
+      "viewport": 390,
+      "animation": "none"
+    }
+  },
+  {
+    "control": "#app-status-open",
+    "state": "busy",
+    "geometry": {
+      "w": 102.65625,
+      "h": 48,
+      "badge": [
+        15,
+        15
+      ],
+      "x": 5,
+      "y": 3,
+      "text": "Offline",
+      "scroll": 390,
+      "viewport": 390,
+      "animation": "none"
+    }
+  },
+  {
+    "control": "#app-status-open",
+    "state": "unavailable",
+    "geometry": {
+      "w": 102.65625,
+      "h": 48,
+      "badge": [
+        15,
+        15
+      ],
+      "x": 5,
+      "y": 3,
+      "text": "Offline",
+      "scroll": 390,
+      "viewport": 390,
+      "animation": "none"
+    }
+  },
+  {
+    "control": "#app-status-open",
+    "state": "ready",
+    "geometry": {
+      "w": 102.65625,
+      "h": 48,
+      "badge": [
+        15,
+        15
+      ],
+      "x": 5,
+      "y": 3,
+      "text": "Offline",
+      "scroll": 390,
+      "viewport": 390,
+      "animation": "none"
+    }
+  },
+  {
+    "control": "#app-status-open",
+    "state": "ready",
+    "geometry": {
+      "w": 102.65625,
+      "h": 48,
+      "badge": [
+        15,
+        15
+      ],
+      "x": 5,
+      "y": 3,
+      "text": "Offline",
+      "scroll": 390,
+      "viewport": 390,
+      "animation": "none"
+    }
+  },
+  {
+    "control": "#code-runner-open",
+    "state": "ready",
+    "geometry": {
+      "w": 139,
+      "h": 48,
+      "badge": [
+        15,
+        15
+      ],
+      "x": 5,
+      "y": 3,
+      "text": "Code runner",
+      "scroll": 390,
+      "viewport": 390,
+      "animation": "none"
+    }
+  },
+  {
+    "control": "#app-status-open",
+    "state": "unavailable",
+    "geometry": {
+      "w": 102.65625,
+      "h": 48,
+      "badge": [
+        15,
+        15
+      ],
+      "x": 5,
+      "y": 3,
+      "text": "Offline",
+      "scroll": 390,
+      "viewport": 390,
+      "animation": "none"
+    }
+  },
+  {
+    "control": "#app-status-open",
+    "state": "ready",
+    "geometry": {
+      "w": 102.65625,
+      "h": 48,
+      "badge": [
+        15,
+        15
+      ],
+      "x": 5,
+      "y": 3,
+      "text": "Offline",
+      "scroll": 390,
+      "viewport": 390,
+      "animation": "none"
+    }
+  },
+  {
+    "control": "#code-runner-open",
+    "state": "ready",
+    "geometry": {
+      "w": 139,
+      "h": 48,
+      "badge": [
+        15,
+        15
+      ],
+      "x": 5,
+      "y": 3,
+      "text": "Code runner",
+      "scroll": 320,
+      "viewport": 320,
+      "animation": "none"
+    }
+  },
+  {
+    "control": "#app-status-open",
+    "state": "ready",
+    "geometry": {
+      "w": 102.65625,
+      "h": 48,
+      "badge": [
+        15,
+        15
+      ],
+      "x": 5,
+      "y": 3,
+      "text": "Offline",
+      "scroll": 320,
+      "viewport": 320,
+      "animation": "none"
+    }
+  },
+  {
+    "control": "#code-runner-open",
+    "state": "ready",
+    "geometry": {
+      "w": 139,
+      "h": 48,
+      "badge": [
+        15,
+        15
+      ],
+      "x": 5,
+      "y": 3,
+      "text": "Code runner",
+      "scroll": 320,
+      "viewport": 320,
+      "animation": "none"
+    }
+  },
+  {
+    "control": "#app-status-open",
+    "state": "ready",
+    "geometry": {
+      "w": 102.65625,
+      "h": 48,
+      "badge": [
+        15,
+        15
+      ],
+      "x": 5,
+      "y": 3,
+      "text": "Offline",
+      "scroll": 320,
+      "viewport": 320,
+      "animation": "none"
+    }
+  },
+  {
+    "control": "#code-runner-open",
+    "state": "ready",
+    "geometry": {
+      "w": 139,
+      "h": 48,
+      "badge": [
+        15,
+        15
+      ],
+      "x": 5,
+      "y": 3,
+      "text": "Code runner",
+      "scroll": 360,
+      "viewport": 360,
+      "animation": "none"
+    }
+  },
+  {
+    "control": "#app-status-open",
+    "state": "ready",
+    "geometry": {
+      "w": 102.65625,
+      "h": 48,
+      "badge": [
+        15,
+        15
+      ],
+      "x": 5,
+      "y": 3,
+      "text": "Offline",
+      "scroll": 360,
+      "viewport": 360,
+      "animation": "none"
+    }
+  },
+  {
+    "control": "#code-runner-open",
+    "state": "ready",
+    "geometry": {
+      "w": 139,
+      "h": 48,
+      "badge": [
+        15,
+        15
+      ],
+      "x": 5,
+      "y": 3,
+      "text": "Code runner",
+      "scroll": 360,
+      "viewport": 360,
+      "animation": "none"
+    }
+  },
+  {
+    "control": "#app-status-open",
+    "state": "ready",
+    "geometry": {
+      "w": 102.65625,
+      "h": 48,
+      "badge": [
+        15,
+        15
+      ],
+      "x": 5,
+      "y": 3,
+      "text": "Offline",
+      "scroll": 360,
+      "viewport": 360,
+      "animation": "none"
+    }
+  },
+  {
+    "control": "#code-runner-open",
+    "state": "ready",
+    "geometry": {
+      "w": 139,
+      "h": 48,
+      "badge": [
+        15,
+        15
+      ],
+      "x": 5,
+      "y": 3,
+      "text": "Code runner",
+      "scroll": 390,
+      "viewport": 390,
+      "animation": "none"
+    }
+  },
+  {
+    "control": "#app-status-open",
+    "state": "ready",
+    "geometry": {
+      "w": 102.65625,
+      "h": 48,
+      "badge": [
+        15,
+        15
+      ],
+      "x": 5,
+      "y": 3,
+      "text": "Offline",
+      "scroll": 390,
+      "viewport": 390,
+      "animation": "none"
+    }
+  },
+  {
+    "control": "#code-runner-open",
+    "state": "ready",
+    "geometry": {
+      "w": 139,
+      "h": 48,
+      "badge": [
+        15,
+        15
+      ],
+      "x": 5,
+      "y": 3,
+      "text": "Code runner",
+      "scroll": 390,
+      "viewport": 390,
+      "animation": "none"
+    }
+  },
+  {
+    "control": "#app-status-open",
+    "state": "ready",
+    "geometry": {
+      "w": 102.65625,
+      "h": 48,
+      "badge": [
+        15,
+        15
+      ],
+      "x": 5,
+      "y": 3,
+      "text": "Offline",
+      "scroll": 390,
+      "viewport": 390,
+      "animation": "none"
+    }
+  },
+  {
+    "control": "#code-runner-open",
+    "state": "ready",
+    "geometry": {
+      "w": 144.53125,
+      "h": 48,
+      "badge": [
+        15,
+        15
+      ],
+      "x": 5,
+      "y": 3,
+      "text": "Code runner",
+      "scroll": 768,
+      "viewport": 768,
+      "animation": "none"
+    }
+  },
+  {
+    "control": "#app-status-open",
+    "state": "ready",
+    "geometry": {
+      "w": 105.765625,
+      "h": 48,
+      "badge": [
+        15,
+        15
+      ],
+      "x": 5,
+      "y": 3,
+      "text": "Offline",
+      "scroll": 768,
+      "viewport": 768,
+      "animation": "none"
+    }
+  },
+  {
+    "control": "#code-runner-open",
+    "state": "ready",
+    "geometry": {
+      "w": 144.53125,
+      "h": 48,
+      "badge": [
+        15,
+        15
+      ],
+      "x": 5,
+      "y": 3,
+      "text": "Code runner",
+      "scroll": 768,
+      "viewport": 768,
+      "animation": "none"
+    }
+  },
+  {
+    "control": "#app-status-open",
+    "state": "ready",
+    "geometry": {
+      "w": 105.765625,
+      "h": 48,
+      "badge": [
+        15,
+        15
+      ],
+      "x": 5,
+      "y": 3,
+      "text": "Offline",
+      "scroll": 768,
+      "viewport": 768,
+      "animation": "none"
+    }
+  },
+  {
+    "control": "#code-runner-open",
+    "state": "ready",
+    "geometry": {
+      "w": 144.53125,
+      "h": 48,
+      "badge": [
+        15,
+        15
+      ],
+      "x": 5,
+      "y": 3,
+      "text": "Code runner",
+      "scroll": 1440,
+      "viewport": 1440,
+      "animation": "none"
+    }
+  },
+  {
+    "control": "#app-status-open",
+    "state": "ready",
+    "geometry": {
+      "w": 105.765625,
+      "h": 48,
+      "badge": [
+        15,
+        15
+      ],
+      "x": 5,
+      "y": 3,
+      "text": "Offline",
+      "scroll": 1440,
+      "viewport": 1440,
+      "animation": "none"
+    }
+  },
+  {
+    "control": "#code-runner-open",
+    "state": "ready",
+    "geometry": {
+      "w": 144.53125,
+      "h": 48,
+      "badge": [
+        15,
+        15
+      ],
+      "x": 5,
+      "y": 3,
+      "text": "Code runner",
+      "scroll": 1440,
+      "viewport": 1440,
+      "animation": "none"
+    }
+  },
+  {
+    "control": "#app-status-open",
+    "state": "ready",
+    "geometry": {
+      "w": 105.765625,
+      "h": 48,
+      "badge": [
+        15,
+        15
+      ],
+      "x": 5,
+      "y": 3,
+      "text": "Offline",
+      "scroll": 1440,
+      "viewport": 1440,
+      "animation": "none"
+    }
+  },
+  {
+    "control": "#code-runner-open",
+    "state": "unavailable",
+    "geometry": {
+      "w": 144.53125,
+      "h": 48,
+      "badge": [
+        15,
+        15
+      ],
+      "x": 5,
+      "y": 3,
+      "text": "Code runner",
+      "scroll": 1280,
+      "viewport": 1280,
+      "animation": "none"
+    }
+  },
+  {
+    "control": "#code-runner-open",
+    "state": "ready",
+    "geometry": {
+      "w": 144.53125,
+      "h": 48,
+      "badge": [
+        15,
+        15
+      ],
+      "x": 5,
+      "y": 3,
+      "text": "Code runner",
+      "scroll": 1280,
+      "viewport": 1280,
+      "animation": "none"
+    }
+  }
+]
