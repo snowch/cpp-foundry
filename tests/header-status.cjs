@@ -2,7 +2,7 @@ const{chromium}=require('playwright'),{start}=require('./server.cjs'),assert=req
 const path=require('node:path');
 const options={executablePath:process.env.CHROMIUM_PATH||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':chromium.executablePath()),headless:true};
 (async()=>{
- const {server,url}=await start({root:'.build/site'}),browser=await chromium.launch(options);
+ const corrupt=new Set();const {server,url}=await start({root:'.build/site',corrupt}),browser=await chromium.launch(options);
  const output='test-results/header-status';fs.mkdirSync(output,{recursive:true});
  const record=[];
  try {
@@ -35,11 +35,17 @@ const options={executablePath:process.env.CHROMIUM_PATH||(fs.existsSync('/usr/bi
   await edit('int main(){volatile int x=0;for(;;){x=1-x;}}');await page.locator('.run').click();await page.waitForFunction(()=>document.querySelector('#runner-summary').textContent==='Running');
   await runner(page,'busy',/busy/);await snap('running');await page.locator('.stop').click();await page.waitForFunction(()=>document.querySelector('.editor')?.dataset.busy==='false',null,{timeout:120000});await runner(page,'neutral',/not initialised/);
   await edit('#include <iostream>\nint main(){std::cout<<"recovered";}');await run();await runner(page,'ready',/ready/);assert.match(await page.locator('.output').textContent(),/recovered/);
-  await page.locator('#app-status-open').tap();await page.waitForFunction(()=>!document.querySelector('#download-update').hidden&&!document.querySelector('#download-update').disabled);await page.locator('#download-update').click();await offline(page,'busy',/Download in progress/);
+  await page.locator('#app-status-open').tap();await page.waitForFunction(()=>!document.querySelector('#download-update').hidden&&!document.querySelector('#download-update').disabled);
+  const release=await page.locator('meta[name=gpu-release]').getAttribute('content');
+  corrupt.add('releases/'+release+'/compiler/LICENSE');
+  await page.locator('#download-update').click();await offline(page,'busy',/Download in progress/);
+  await offline(page,'unavailable',/failed|repair/);assert.match(await page.locator('#app-status-error').textContent(),/match the release|verified/i);await snap('offline-terminal-failure');
+  corrupt.clear();await page.locator('#download-update').click();
+
   await offline(page,'ready',/Current offline copy ready/);await page.locator('#app-status-close').click();await snap('offline-ready');
   await context.setOffline(true);const fresh=await context.newPage();await fresh.goto(url+'#/lesson/first-program');await fresh.locator('.source').waitFor();await offline(fresh,'ready',/ready/);await fresh.locator('.run').click();await fresh.waitForFunction(()=>document.querySelector('.editor')?.dataset.busy==='false',null,{timeout:120000});await runner(fresh,'ready',/ready/);await snap('fresh-offline',fresh);await fresh.close();await context.setOffline(false);
   await page.evaluate(async()=>{const base=new URL(document.querySelector('meta[name=gpu-base]').content,location.href),id=document.querySelector('meta[name=gpu-release]').content,cache=await caches.open('cpp-foundry:'+base.href+':release-'+id);await cache.put(new URL('compiler/clang.gz',base),new Response('corrupt'));});
-  await page.locator('#app-status-open').click();await page.waitForFunction(()=>document.querySelector('#download-update').textContent==='Repair offline copy');await offline(page,'unavailable',/repair/);await page.locator('#download-update').click();await offline(page,'ready',/ready/);await page.locator('#app-status-close').click();
+  await page.locator('#app-status-open').click();await page.waitForFunction(()=>document.querySelector('#download-update').textContent==='Repair offline copy');await offline(page,'unavailable',/repair/);if(await page.locator('#retry-update').isVisible())await page.locator('#retry-update').click();await page.waitForFunction(()=>!document.querySelector('#download-update').hidden&&!document.querySelector('#download-update').disabled,null,{timeout:120000});await page.locator('#download-update').click();await offline(page,'ready',/ready/);await page.locator('#app-status-close').click();
   for(const width of [320,360,390,768,1440])for(const theme of ['light','dark']){
     await page.setViewportSize({width,height:900});if(await page.locator('html').getAttribute('data-theme')!==theme)await page.locator('#theme').click();
     await runner(page,'ready',/ready/);await offline(page,'ready',/ready/);

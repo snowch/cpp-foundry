@@ -70,8 +70,11 @@ function render() {
   const checkingCopy=checkingCopyCount>0&&hasOfflineCopy&&!transferring;
   if(checkingCopy)status='Checking saved copy';
   $("app-status-open").dataset.offlineState = transferring ? "busy" : (available || relevantPending || ready) ? "update" : downloaded && !(typeof checkingCopy !== "undefined" && checkingCopy) ? "saved" : "none";
-  const offlineBadge=active||checkingCopy||cancelling?'busy':requested?'paused':unavailable||repair?'unavailable':downloaded?'ready':'neutral';
-  const offlineAvailability=active||cancelling?'Download in progress':checkingCopy?'Checking saved files':requested?'Download paused':unavailable?'Offline downloads unavailable':repair?'Offline copy needs repair':downloaded?'Current offline copy ready':otherCourseDownloaded?'Different version saved offline':'Not downloaded for offline use';
+  // A terminal transfer failure (e.g. byte/hash mismatch or quota) is not
+  // a resumable pause. Do not claim the current copy failed if still verified.
+  const transferFailure=!downloaded&&Boolean((job?.error&&!job.wanted)||($('app-status-error').dataset.source==='download-start'&&$('app-status-error').textContent));
+  const offlineBadge=active||checkingCopy||cancelling?'busy':requested?'paused':unavailable||repair||transferFailure?'unavailable':downloaded?'ready':'neutral';
+  const offlineAvailability=active||cancelling?'Download in progress':checkingCopy?'Checking saved files':requested?'Download paused':unavailable?'Offline downloads unavailable':repair?'Offline copy needs repair':transferFailure?'Offline download failed':downloaded?'Current offline copy ready':otherCourseDownloaded?'Different version saved offline':'Not downloaded for offline use';
   const offlineButton=$('app-status-open');
   if(offlineButton.dataset.offlineBadge!==offlineBadge)offlineAnnouncement.textContent='Offline: '+offlineAvailability;
   offlineButton.dataset.offlineBadge=offlineBadge;
