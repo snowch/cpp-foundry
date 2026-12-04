@@ -8,3 +8,5 @@ Application candidate a360cd7d56d28d1ba448fd1195ce8bec7daa4aed was built with id
 - Header matrices at 320/360/390/768/1440 light/dark, no scroll overflow, 48px targets, keyboard focus return and touch, reduced motion. Raw geometry in transitions.json.
 - Actual browser-native Chromium Settings 200%, DPR 2 light/dark and full screenshots.
 - No physical-device, independent review, exact green hosted-CI or live publication claim.
+
+Final source e8394aa actual A→B update with cancellation-retains-ready regression PASS, see cpp-foundry-update-corrected.log.
