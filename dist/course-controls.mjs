@@ -13,25 +13,55 @@ document.body.append(dialog);
 function mountRunnerPanel(button,dialog){
  dialog.classList.add('code-runner-panel');
  button.setAttribute('aria-controls',dialog.id);button.setAttribute('aria-expanded','false');
- const fit=()=>{if(!dialog.open)return;const anchor=button.getBoundingClientRect(),height=window.visualViewport?.height??innerHeight;dialog.style.top=Math.min(anchor.bottom+8,Math.max(8,height-dialog.offsetHeight-8))+'px';dialog.style.left=Math.max(8,Math.min(anchor.right-dialog.offsetWidth,innerWidth-dialog.offsetWidth-8))+'px';};
+ const fit=()=>{
+  if(!dialog.open)return;
+  const anchor=button.getBoundingClientRect(),height=window.visualViewport?.height??innerHeight;
+  // The header may scroll offscreen while settings are open. Keep the panel
+  // reachable at the viewport edge, re-anchoring when the header returns.
+  dialog.style.top=Math.max(8,Math.min(anchor.bottom+8,height-dialog.offsetHeight-8))+'px';
+  dialog.style.left=Math.max(8,Math.min(anchor.right-dialog.offsetWidth,innerWidth-dialog.offsetWidth-8))+'px';
+ };
  let returnFocus=button;
- const close=(restore=false)=>{if(dialog.open)dialog.close();button.setAttribute('aria-expanded','false');if(restore)(returnFocus?.isConnected?returnFocus:button).focus({preventScroll:true});};
+ const reveal=target=>{
+  const r=target.getBoundingClientRect(),height=window.visualViewport?.height??innerHeight;
+  if(r.top<0||r.bottom>height||r.left<0||r.right>innerWidth)target.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});
+ };
+ const close=(restore=false)=>{
+  if(dialog.open)dialog.close();
+  button.setAttribute('aria-expanded','false');
+  if(restore){
+   let target=returnFocus?.isConnected?returnFocus:button;
+   target.focus({preventScroll:true});
+   if(document.activeElement!==target){target=button;target.focus({preventScroll:true});}
+   // Close/Escape from inside the panel must return visible keyboard focus.
+   // Outside dismissal does not change the learner's scroll position.
+   reveal(target);
+  }
+ };
  const open=()=>{if(dialog.open)return;returnFocus=document.activeElement===document.body||document.activeElement.closest('dialog:not([open])')?button:document.activeElement;dialog.show();button.setAttribute('aria-expanded','true');fit();dialog.querySelector('[data-close]').focus({preventScroll:true});};
- dialog.addEventListener('close',()=>button.setAttribute('aria-expanded','false'));
+ dialog.addEventListener('close',()=>{if(!dialog.open)button.setAttribute('aria-expanded','false');});
  document.addEventListener('pointerdown',event=>{if(dialog.open&&!dialog.contains(event.target)&&!button.contains(event.target))close();});
  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&dialog.open&&!document.querySelector('dialog:modal')){event.preventDefault();close(dialog.contains(document.activeElement));}});
- addEventListener('resize',fit);addEventListener('scroll',fit,{passive:true});addEventListener('hashchange',()=>close());
+ addEventListener('resize',fit);addEventListener('scroll',fit,{passive:true});
+ addEventListener('hashchange',()=>close());
  if(typeof ResizeObserver==='function')new ResizeObserver(fit).observe(dialog);
- return {open,close,toggle:()=>dialog.open?close(true):open()};
+ return {open,close,reveal,toggle:()=>dialog.open?close(true):open()};
 }
 const panel=mountRunnerPanel(button,dialog);
 const intro=document.createElement('dialog');intro.id='runner-intro';intro.setAttribute('aria-labelledby','runner-intro-title');intro.innerHTML='<h2 id="runner-intro-title">Code runs on your device</h2><p>The C++ compiler and your program use this device’s CPU and memory. The runner stays ready between lessons to make later runs faster.</p><p data-time></p><p>Use <strong>Code runner</strong> in the header to change the time or free memory sooner. Your code, results and saved database are kept.</p><button type="button" class="primary" data-back>Continue run</button><button type="button" data-settings>Runner settings</button>';document.body.append(intro);
-const recovery=mountRuntimeRecovery({save:saveReadingState,beforeOpen(){const focus=intro.open?origin:dialog.open?button:document.activeElement;if(intro.open)intro.close('cancel');if(dialog.open)dialog.close();return focus;},runLabel:'Run code'});
+const recovery=mountRuntimeRecovery({save:saveReadingState,beforeOpen(){
+ const active=document.activeElement,fromPanel=dialog.open&&dialog.contains(active),focus=intro.open?origin:fromPanel?button:active;
+ if(intro.open)intro.close('cancel');panel.close();if(fromPanel)panel.reveal(button);return focus;
+ },runLabel:'Run code'});
 export const runtimeRecovery=recovery;
 function state(value){phase=value;summary.textContent=value;
  const category=value==='Ready'?'ready':value==='Could not start'?'unavailable':worker||pending?'busy':'neutral';
  if(button.dataset.runnerStatus!==category){const label={ready:'ready',busy:'busy',neutral:'not initialised',unavailable:'unavailable'}[category];button.dataset.runnerStatus=category;button.setAttribute('aria-label','Code runner: '+label);button.title='Code runner: '+label;availability.textContent='Code runner: '+label;}
-dialog.querySelector('[data-state]').textContent=value==='Stopped'?'Click Run in a lesson to start the code runner automatically.':value;dialog.querySelector('[data-start]').hidden=!!worker;dialog.querySelector('[data-stop]').hidden=!worker;dialog.querySelector('[data-stop]').textContent=pending?(pending.preparing?'Stop startup':'Stop run'):'Free memory';dialog.querySelector('[data-memory]').textContent=!worker?'0.0 MiB':'Unavailable';dialog.querySelector('[data-timing]').textContent=lastRunMs==null?'No completed run':(lastRunMs/1000).toFixed(1)+' s';}
+dialog.querySelector('[data-state]').textContent=value==='Stopped'?'Click Run in a lesson to start the code runner automatically.':value;const start=dialog.querySelector('[data-start]'),stop=dialog.querySelector('[data-stop]');
+ const next=worker?stop:start,previous=worker?start:stop;
+ next.hidden=false;stop.textContent=pending?(pending.preparing?'Stop startup':'Stop run'):'Free memory';
+ if(dialog.open&&document.activeElement===previous)next.focus();
+ previous.hidden=true;dialog.querySelector('[data-memory]').textContent=!worker?'0.0 MiB':'Unavailable';dialog.querySelector('[data-timing]').textContent=lastRunMs==null?'No completed run':(lastRunMs/1000).toFixed(1)+' s';}
 function touch(){lastUsed=Date.now();clearTimeout(expiry);if(worker&&!pending)expiry=setTimeout(checkIdle,minutes*60000);}
 function checkIdle(){if(worker&&!pending&&Date.now()-lastUsed>=minutes*60000)stopRunner('Stopped after inactivity');else if(worker&&!pending)expiry=setTimeout(checkIdle,Math.max(10,minutes*60000-(Date.now()-lastUsed)));}
 export function stopRunner(message='Stopped'){

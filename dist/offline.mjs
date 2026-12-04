@@ -72,11 +72,16 @@ function render() {
   $("app-status-open").dataset.offlineState = transferring ? "busy" : (available || relevantPending || ready) ? "update" : downloaded && !(typeof checkingCopy !== "undefined" && checkingCopy) ? "saved" : "none";
   // A terminal transfer failure (e.g. byte/hash mismatch or quota) is not
   // a resumable pause. Do not claim the current copy failed if still verified.
-  const transferFailure=!downloadCancelled&&!downloaded&&Boolean((job?.error&&!job.wanted)||($('app-status-error').dataset.source==='download-start'&&$('app-status-error').textContent));
-  const offlineBadge=active||checkingCopy||cancelling?'busy':requested?'paused':unavailable||repair||transferFailure?'unavailable':downloaded?'ready':'neutral';
-  const offlineAvailability=active||cancelling?'Download in progress':checkingCopy?'Checking saved files':requested?'Download paused':unavailable?'Offline downloads unavailable':repair?'Offline copy needs repair':transferFailure?'Offline download failed':downloaded?'Current offline copy ready':otherCourseDownloaded?'Different version saved offline':'Not downloaded for offline use';
+  // A complete older release is still genuinely available offline.
+  const verifiedPending=Boolean(ready&&snapshot.pendingSaved);
+  const verifiedOffline=downloaded||otherCourseDownloaded||verifiedPending;
+  const transferFailure=!downloadCancelled&&!verifiedOffline&&Boolean((job?.error&&!job.wanted)||($('app-status-error').dataset.source==='download-start'&&$('app-status-error').textContent));
+  const verifiedAvailability=downloaded?'Current offline copy ready':otherCourseDownloaded?'Different version saved offline':'Downloaded update is ready after restarting';
+  const offlineBadge=active||checkingCopy||cancelling?'busy':unavailable?'unavailable':verifiedOffline?'ready':requested?'paused':repair||transferFailure?'unavailable':'neutral';
+  const offlineAvailability=active||cancelling?'Download in progress':checkingCopy?'Checking saved files':unavailable?'Offline downloads unavailable':verifiedOffline?verifiedAvailability+(requested?'. Download paused':''):requested?'Download paused':repair?'Offline copy needs repair':transferFailure?'Offline download failed':'Not downloaded for offline use';
   const offlineButton=$('app-status-open');
-  if(offlineButton.dataset.offlineBadge!==offlineBadge)offlineAnnouncement.textContent='Offline: '+offlineAvailability;
+  const announcement='Offline: '+offlineAvailability;
+  if(offlineAnnouncement.textContent!==announcement)offlineAnnouncement.textContent=announcement;
   offlineButton.dataset.offlineBadge=offlineBadge;
   offlineButton.dataset.offlineAvailability=offlineAvailability;
   $('version-status').textContent=status;
