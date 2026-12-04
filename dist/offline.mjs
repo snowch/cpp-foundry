@@ -6,6 +6,8 @@ const $ = id => document.getElementById(id);
 const base = new URL(document.querySelector('meta[name="gpu-base"]').content, location.href);
 const running = document.querySelector('meta[name="gpu-release"]').content;
 const dialog = $('app-status-dialog');
+const offlineAnnouncement=document.createElement('p');offlineAnnouncement.className='lab-header-announcement';offlineAnnouncement.setAttribute('role','status');document.body.append(offlineAnnouncement);
+let checkingCopyCount=0;
 let registration, worker, latest, runningRelease, snapshot = {}, checking, lastCheck = 0, checkingAbort, connecting, runningMetadata,retryingCheck=false;
 let downloading = false, cancelling = false, restarting = false, mode, removed = false, refreshGeneration = 0, cacheLifetime = 0;
 let version = navigator.onLine ? 'Checking for updates' : 'Cannot check for updates';
@@ -65,10 +67,21 @@ function render() {
   }
   // Keep the existing update/offline status slots for older pinned clients,
   // but expose one message under Course status in the current interface.
+  const checkingCopy=checkingCopyCount>0&&hasOfflineCopy&&!transferring;
+  if(checkingCopy)status='Checking saved copy';
   $("app-status-open").dataset.offlineState = transferring ? "busy" : (available || relevantPending || ready) ? "update" : downloaded && !(typeof checkingCopy !== "undefined" && checkingCopy) ? "saved" : "none";
+  // A terminal transfer failure (e.g. byte/hash mismatch or quota) is not
+  // a resumable pause. Do not claim the current copy failed if still verified.
+  const transferFailure=!downloadCancelled&&!downloaded&&Boolean((job?.error&&!job.wanted)||($('app-status-error').dataset.source==='download-start'&&$('app-status-error').textContent));
+  const offlineBadge=active||checkingCopy||cancelling?'busy':requested?'paused':unavailable||repair||transferFailure?'unavailable':downloaded?'ready':'neutral';
+  const offlineAvailability=active||cancelling?'Download in progress':checkingCopy?'Checking saved files':requested?'Download paused':unavailable?'Offline downloads unavailable':repair?'Offline copy needs repair':transferFailure?'Offline download failed':downloaded?'Current offline copy ready':otherCourseDownloaded?'Different version saved offline':'Not downloaded for offline use';
+  const offlineButton=$('app-status-open');
+  if(offlineButton.dataset.offlineBadge!==offlineBadge)offlineAnnouncement.textContent='Offline: '+offlineAvailability;
+  offlineButton.dataset.offlineBadge=offlineBadge;
+  offlineButton.dataset.offlineAvailability=offlineAvailability;
   $('version-status').textContent=status;
-  $('course-ready-icon').toggleAttribute('hidden',transferring||Boolean(ready)||Boolean(available)||!downloaded||version!=='Up to date');
-  $('offline-status').textContent=offlineTransfer?status:unavailable?'Offline downloads are unavailable':downloaded?'Downloaded and ready to use offline.':otherCourseDownloaded?'A different version is saved and ready to use offline.':ready?'Downloaded update is ready after restarting.':snapshot.saved||snapshot.partial?'Offline download incomplete':'Not downloaded for offline use';
+  $('course-ready-icon').toggleAttribute('hidden',checkingCopy||transferring||Boolean(ready)||Boolean(available)||!downloaded||version!=='Up to date');
+  $('offline-status').textContent=checkingCopy?'Checking saved files':offlineTransfer?status:unavailable?'Offline downloads are unavailable':downloaded?'Downloaded and ready to use offline.':otherCourseDownloaded?'A different version is saved and ready to use offline.':ready?'Downloaded update is ready after restarting.':snapshot.saved||snapshot.partial?'Offline download incomplete':'Not downloaded for offline use';
   $('offline-status').dataset.state=downloaded||otherCourseDownloaded?'ready':'unavailable';
   $('update-section').hidden=offlineTransfer;
   // A failed online check says nothing about offline availability. Keep that
@@ -126,8 +139,9 @@ function rpc(type, data = {}, progress) {
     worker.postMessage({ type, running, ...data }, [channel.port2]);
   });
 }
-async function refresh() {
+async function refresh(verify=false) {
   if (!worker || removed) return;
+  if(verify){checkingCopyCount++;render();}
   const generation = ++refreshGeneration;
   try {
     let result = await rpc('STATUS');
@@ -140,8 +154,8 @@ async function refresh() {
     render();remember();
   } catch (failure) {
     if (generation !== refreshGeneration) return;
-    unavailable = true; error(failure.message); render();
-  }
+    snapshot={...snapshot,offlineReady:false,pendingReady:false};unavailable = true; error(failure.message); render();
+  }finally{if(verify){checkingCopyCount--;render();}}
 }
 function completedUpdateNeedsRestart(state) {
   // Older installed workers can select a completed update before this pinned
@@ -437,7 +451,7 @@ async function performDownload(save, resume) {
   }
 }
 $('running-version').textContent=`Running build ${running.slice(0,12)}`;
-$('app-status-open').addEventListener('click', () => { dialog.showModal(); check(); if (!worker || removed) connect(); else refresh(); });
+$('app-status-open').addEventListener('click', () => { dialog.showModal(); check(); if (!worker || removed) connect(); else refresh(true); });
 $('app-status-close').addEventListener('click', () => dialog.close());
 dialog.addEventListener('close', () => $('app-status-open').focus({ preventScroll: true }));
 const recheck=()=>{check(true);refresh();};
