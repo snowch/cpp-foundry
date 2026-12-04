@@ -76,10 +76,12 @@ function render() {
   const verifiedPending=Boolean(ready&&snapshot.pendingSaved);
   const verifiedOffline=downloaded||otherCourseDownloaded||verifiedPending;
   const transferFailure=!downloadCancelled&&!verifiedOffline&&Boolean((job?.error&&!job.wanted)||($('app-status-error').dataset.source==='download-start'&&$('app-status-error').textContent));
-  const offlineBadge=active||checkingCopy||cancelling?'busy':requested?'paused':unavailable?'unavailable':verifiedOffline?'ready':repair||transferFailure?'unavailable':'neutral';
-  const offlineAvailability=active||cancelling?'Download in progress':checkingCopy?'Checking saved files':requested?'Download paused':unavailable?'Offline downloads unavailable':downloaded?'Current offline copy ready':otherCourseDownloaded?'Different version saved offline':verifiedPending?'Downloaded update is ready after restarting':repair?'Offline copy needs repair':transferFailure?'Offline download failed':'Not downloaded for offline use';
+  const verifiedAvailability=downloaded?'Current offline copy ready':otherCourseDownloaded?'Different version saved offline':'Downloaded update is ready after restarting';
+  const offlineBadge=active||checkingCopy||cancelling?'busy':unavailable?'unavailable':verifiedOffline?'ready':requested?'paused':repair||transferFailure?'unavailable':'neutral';
+  const offlineAvailability=active||cancelling?'Download in progress':checkingCopy?'Checking saved files':unavailable?'Offline downloads unavailable':verifiedOffline?verifiedAvailability+(requested?'. Download paused':''):requested?'Download paused':repair?'Offline copy needs repair':transferFailure?'Offline download failed':'Not downloaded for offline use';
   const offlineButton=$('app-status-open');
-  if(offlineButton.dataset.offlineBadge!==offlineBadge)offlineAnnouncement.textContent='Offline: '+offlineAvailability;
+  const announcement='Offline: '+offlineAvailability;
+  if(offlineAnnouncement.textContent!==announcement)offlineAnnouncement.textContent=announcement;
   offlineButton.dataset.offlineBadge=offlineBadge;
   offlineButton.dataset.offlineAvailability=offlineAvailability;
   $('version-status').textContent=status;
